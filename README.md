@@ -197,6 +197,10 @@ Sparkwire follows [semantic versioning](https://semver.org). Since 1.0, the publ
 - **[Translations](docs/translations.md):** every built-in label in all four languages. Corrections from native speakers are welcome.
 - **[Changelog](packages/core/CHANGELOG.md):** what changed in each release.
 
+## Articles
+
+- **[I built a React component library that speaks Hindi, Gujarati and Tamil. Here's what I learned.](https://dev.to/mehtaanmol/i-built-a-react-component-library-that-speaks-hindi-gujarati-and-tamil-heres-what-i-learned-24fa)** Seven lessons from building Sparkwire (also on [Hashnode](https://anmolmehta.hashnode.dev/react-component-library-that-speaks-hindi-gujarati-and-tamil)).
+
 ## Contributing
 
 Issues and pull requests are welcome.
