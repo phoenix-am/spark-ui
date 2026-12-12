@@ -1,0 +1,29 @@
+name: Translation correction
+description: A built-in label is wrong or unnatural in Hindi, Gujarati, Tamil or another language.
+labels: [translations]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Hindi
+        - Gujarati
+        - Tamil
+        - Other (new language)
+    validations:
+      required: true
+  - type: textarea
+    id: corrections
+    attributes:
+      label: Corrections
+      description: The key (from docs/translations.md), the current text, and your suggestion. One per line is fine.
+      placeholder: |
+        nextPage: अगला पृष्ठ → अगला पेज (more common in apps)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: e.g. how it sounds when a screen reader speaks it.

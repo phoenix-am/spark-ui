@@ -1,0 +1,30 @@
+name: Component or feature request
+description: Suggest a new component, prop or improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to build?
+      description: Describe the problem or the screen, not only the solution. It helps us design an API that fits more than one use.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like Sparkwire to offer?
+      description: A component name, the props you'd expect, or a sketch of the code you'd like to write.
+      render: tsx
+  - type: textarea
+    id: references
+    attributes:
+      label: Examples elsewhere
+      description: Links to the same thing in other libraries or apps, if you know any.
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to build it?
+      options:
+        - Yes, I'd like to open a pull request
+        - Maybe, with some guidance
+        - No, just suggesting

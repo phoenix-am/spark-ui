@@ -1,0 +1,45 @@
+name: Bug report
+description: Something doesn't work the way the docs say it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this. A small reproduction makes a fix much faster.
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: e.g. DatePicker
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How to reproduce
+      description: A StackBlitz or CodeSandbox link is best. A short code snippet also works.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "@sparkwire/core version"
+      placeholder: e.g. 1.2.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: React version, framework and browser
+      placeholder: e.g. React 19, Next.js 16, Chrome 142
+  - type: input
+    id: assistive-tech
+    attributes:
+      label: Assistive technology (for accessibility bugs)
+      placeholder: e.g. NVDA 2026.1 with Firefox

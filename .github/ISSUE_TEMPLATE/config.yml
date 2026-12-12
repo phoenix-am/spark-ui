@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://phoenix-am.github.io/spark-ui/
+    about: Live examples and the full prop reference for every component.
+  - name: Contributing guide
+    url: https://github.com/phoenix-am/spark-ui/blob/master/CONTRIBUTING.md
+    about: How to set up the project and open a pull request.

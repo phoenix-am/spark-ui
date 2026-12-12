@@ -203,7 +203,11 @@ Sparkwire follows [semantic versioning](https://semver.org). Since 1.0, the publ
 
 ## Contributing
 
-Issues and pull requests are welcome.
+Contributions are welcome, from a fixed typo or a better Hindi label to a new component. Everything happens on GitHub, in writing.
+
+- **New here?** Pick an issue labelled [`good first issue`](https://github.com/phoenix-am/spark-ui/labels/good%20first%20issue).
+- **Speak Hindi, Gujarati or Tamil?** [Review the built-in labels](docs/translations.md).
+- **Want a bigger task?** See [`help wanted`](https://github.com/phoenix-am/spark-ui/labels/help%20wanted), including new components.
 
 ```bash
 git clone https://github.com/phoenix-am/spark-ui.git
@@ -211,10 +215,9 @@ cd spark-ui
 npm ci --legacy-peer-deps
 npm run docs     # documentation site at localhost:5173
 npm test         # behaviour tests and axe checks on every example
-npm run build
 ```
 
-To add an example, put a React file in `site/src/demos/<component>/` and it appears on that component's page. Pull requests that change a package need a changeset: run `npx changeset`, choose patch, minor or major, and describe the change in one line.
+The [contributing guide](CONTRIBUTING.md) covers the project layout, how to add an example, a translation or a component, and what a pull request needs.
 
 ## License
 
