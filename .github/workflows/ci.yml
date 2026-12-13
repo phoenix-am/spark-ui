@@ -59,6 +59,8 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - name: Install browsers
         run: npx playwright install --with-deps chromium firefox webkit
+      - name: Build packages
+        run: npm run build
       - name: Build the docs site
         run: npm run docs:build
       - name: Browser tests
