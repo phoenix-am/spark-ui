@@ -9,7 +9,7 @@ Everything happens on GitHub, in writing. You don't need to join a call or a cha
 | You have… | Good place to start |
 | --- | --- |
 | 10 minutes | Fix a typo or an unclear sentence in the [docs](docs/) or a component's page in [`site/src/content`](site/src/content). |
-| A language | Review the [Hindi, Gujarati or Tamil labels](docs/translations.md), or add a new language. |
+| A language | Review the [Hindi, Gujarati, Tamil, Bengali or Marathi labels](docs/translations.md), or add a new language. |
 | An hour or two | Add a docs example (a "demo") for a component that only has one or two. |
 | A free evening | Pick an issue labelled [`good first issue`](https://github.com/phoenix-am/spark-ui/labels/good%20first%20issue). |
 | More time | Fix a bug, improve accessibility, or build a component from the [`help wanted`](https://github.com/phoenix-am/spark-ui/labels/help%20wanted) list. |
@@ -18,6 +18,17 @@ Everything happens on GitHub, in writing. You don't need to join a call or a cha
 
 For anything bigger than a bug fix, such as a new component or a new prop, please open an issue first so we can agree on the API before you write code. Since 1.0 the public API is stable, so new props and components need a little design up front.
 
+## How a contribution goes, start to finish
+
+1. **Pick or open an issue.** Comment that you're taking it. For a new component or prop, propose the API in the issue and wait for a 👍 before writing code.
+2. **Fork, branch and set up** (see below). Branch from the latest `master`.
+3. **Make the change.** For a new component, start with `npm run generate:component` (see [Adding a component](#adding-a-component)).
+4. **Run the checks** locally: `npm run typecheck`, `npm test`, `npm run build`. Commit the regenerated files and a changeset.
+5. **Open a pull request** with `Fixes #<issue>` and fill in the template, including how you verified it.
+6. **CI runs.** On your first pull request a maintainer has to approve the CI run before it starts. That's a GitHub safety rule for new contributors, not a sign anything is wrong; after your first merged pull request, CI starts on its own.
+7. **Review.** Comments come in writing on the pull request. Push fixes to the same branch.
+8. **Merge and release.** Once CI is green and the review is done, it's squash-merged. Your changeset goes into the next "Version packages" release, and contributors are thanked by name in the GitHub release notes.
+
 ## Setting up
 
 You need Node 22 or newer and npm.
@@ -25,6 +36,7 @@ You need Node 22 or newer and npm.
 ```bash
 git clone https://github.com/<your-username>/spark-ui.git   # your fork
 cd spark-ui
+git remote add upstream https://github.com/phoenix-am/spark-ui.git
 npm ci --legacy-peer-deps
 npm run docs        # documentation site at http://localhost:5173
 ```
@@ -68,7 +80,7 @@ scripts/                  build, docs and release scripts
 - **Accessible by default.** Every interactive element works with a keyboard, has a visible focus ring and an accessible name. For complex widgets (anything with a popup, a grid or roving focus) use the React Aria hooks the library already depends on rather than writing the behaviour from scratch.
 - **Meaning is never colour alone.** Pair colour with an icon, text or shape.
 - **Respect the energy dial.** Sparks, glows and current read their strength from the energy setting, and must turn off when the user prefers reduced motion. See `internal/energy.ts`.
-- **No hard-coded words.** Any text a component writes itself (button labels, screen-reader names, empty states) goes in `internal/messages.tsx`, in all four languages. If you can't translate a new label, add the English and say so in your pull request; a native speaker can fill it in.
+- **No hard-coded words.** Any text a component writes itself (button labels, screen-reader names, empty states) goes in `internal/messages.tsx`, in every built-in language. If you can't translate a new label, add the English and say so in your pull request; a native speaker can fill it in.
 - **Named exports**, typed props with a short JSDoc comment on each one (the comments become the docs site's prop reference), and Prettier formatting (`.prettierrc`).
 
 ## Adding a docs example
@@ -88,24 +100,58 @@ It appears on that component's page automatically, and `npm test` runs axe on it
 
 ## Adding or fixing a translation
 
-All built-in labels live in `packages/core/src/internal/messages.tsx`, one table per language (`en`, `hi`, `gu`, `ta`).
+All built-in labels live in `packages/core/src/internal/messages.tsx`, one table per language (`en`, `hi`, `gu`, `ta`, `bn`, `mr`).
 
 - **Fixing a label:** edit the value in your language's table. `{1}`, `{2}` in the [translation table](docs/translations.md) are values filled in at runtime; in the source they're function arguments. Keep them, in whatever order reads naturally. Then run `npm run translations` to regenerate `docs/translations.md`.
-- **Adding a language:** copy the `en` table, name it with the language's two-letter code (e.g. `mr` for Marathi), translate every value, and add it to `builtInMessages`. Add a line to the languages section of the README and the guide. Screen-reader text should sound natural when spoken aloud, not only when read.
+- **Adding a language:** copy the `en` table, name it with the language's two-letter code (e.g. `pa` for Punjabi), translate every value, and add it to `builtInMessages`. Add the language to the `langs` list in `scripts/build-translations.mjs` and run `npm run translations`, mention it in the languages section of the README and `docs/guide.md`, and add a minor changeset. Screen-reader text should sound natural when spoken aloud, not only when read.
 
 ## Adding a component
 
-Open an issue first with the proposed name and props. Once we've agreed on the API:
+Open an issue first with the proposed name and props, and wait until the API is agreed. Then:
 
-1. **Generate the skeleton**: run `npm run generate:component` and give it a name. It creates `packages/core/src/<Component>/<Component>.tsx` with a named export and a typed props interface, an `index.ts` re-exporting both, a first demo in `site/src/demos/<name>/`, and adds the export to `packages/core/src/index.ts`. It prints the remaining registration steps when it finishes.
-2. **Fill it in**, starting from the closest existing component: `Alert` is a good model for simple components, `Switch` for inputs and `Tooltip` for overlays.
-3. Add its styles to the matching file in `packages/core/src/styles/` (or a new file imported from `styles/index.css`), using `.sp-<component>` class names.
-4. Register it (the generator prints this list too):
-   - add an entry in `packages/core/tsup.config.ts` and a subpath in the `exports` of `packages/core/package.json`, so `@sparkwire/core/<component>` works
-   - add a row to `ENTRIES` in `scripts/entries.mjs`, so its docs and API reference are generated
-5. Document it: `site/src/content/<page>.md`, at least two demos in `site/src/demos/<page>/` and a `playground.tsx`.
-6. Test it: behaviour tests in `packages/core/src/__tests__/`. The demos are axe-checked automatically.
-7. Run `npm run build` and commit the regenerated `registry/`. CI fails if it's out of date.
+### 1. Generate it
+
+```bash
+npm run generate:component
+```
+
+It asks three things: the **name** (e.g. `PinInput`), the **docs category** it belongs to (pick the closest from the list), and a **one-sentence summary**. It then creates and registers everything, so the component works in the build, the tests and the docs site straight away:
+
+| Created | What it is |
+| --- | --- |
+| `packages/core/src/<Component>/<Component>.tsx`, `index.ts` | The component, using `useDefaults` and `slot` like the rest of the library |
+| `packages/core/src/styles/<name>.css` | Its styles, imported from `styles/index.css` |
+| `packages/core/src/__tests__/<name>.test.tsx` | A first behaviour test |
+| `site/src/content/<name>.md` | The written docs page (Features, Accessibility, Best practices) |
+| `site/src/demos/<name>/01-basic.tsx`, `playground.tsx` | A first demo and the playground |
+| `.changeset/add-<name>.md` | The release note (minor) |
+
+| Registered | Why |
+| --- | --- |
+| Export in `packages/core/src/index.ts` | `import { X } from '@sparkwire/core'` |
+| Entry in `packages/core/tsup.config.ts` | Builds `dist/<name>/` |
+| `exports` and `typesVersions` in `packages/core/package.json` | `import { X } from '@sparkwire/core/<name>'`, with types |
+| Row in `scripts/entries.mjs` | API reference and docs category |
+
+Tests and the docs site read the subpaths from `tsup.config.ts` (via `scripts/core-subpaths.cjs`), so there is nothing to add to `jest.config.cjs` or `site/vite.config.ts`.
+
+### 2. Build it out
+
+- Fill in the component, starting from the closest existing one: `Alert` is a good model for simple components, `Switch` for inputs and `Tooltip` for overlays.
+- Write the styles with `--spark-*` tokens and `data-*` states.
+- Add at least one more demo, finish the docs page, and write real tests (keyboard, ARIA attributes, every prop).
+- If the component writes its own text, add the label to every table in `internal/messages.tsx`.
+
+### 3. Check it
+
+```bash
+npm run build                       # also regenerates registry/
+npx tsc --noEmit -p tsconfig.json
+npm test                            # includes axe on every demo
+node scripts/docs-coverage.mjs      # docs page sections and prop coverage
+```
+
+Commit everything the generator and the build created, including `registry/` and the changeset.
 
 ## Pull requests
 
@@ -116,6 +162,25 @@ Open an issue first with the proposed name and props. Once we've agreed on the A
 5. Open the pull request, link the issue (`Fixes #123`), and fill in the template. Screenshots or a short recording help a lot for anything visual. Show it in both light and dark mode.
 
 Review usually comes as written comments. Push follow-up commits to the same branch; there's no need to open a new pull request.
+
+### Generated files and merge conflicts
+
+Some files are written by scripts, and several pull requests often touch them at once:
+
+- `registry/` (written by `npm run build`)
+- `docs/translations.md` (written by `npm run translations`)
+- `scripts/size-budget.json` (written by `npm run size -- --write`)
+
+**Never fix a conflict in these by hand.** Merge the latest `master` into your branch, take either side of the conflict, then run the script again and commit what it writes:
+
+```bash
+git fetch upstream && git merge upstream/master
+git checkout --theirs registry docs/translations.md   # take master's version
+npm run translations && npm run build
+git add -A && git commit
+```
+
+If `npm run size` fails and the growth is expected (for example a new language or component), run `npm run size -- --write`, commit `scripts/size-budget.json`, and say why in the pull request.
 
 ### Breaking changes
 

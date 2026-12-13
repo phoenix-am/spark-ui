@@ -278,6 +278,12 @@
   "license": "MIT",
   "typesVersions": {
     "*": {
+      "kbd": [
+        "./dist/kbd/index.d.ts"
+      ],
+      "separator": [
+        "./dist/separator/index.d.ts"
+      ],
       "accordion": [
         "./dist/accordion/index.d.ts"
       ],

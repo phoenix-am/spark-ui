@@ -8096,7 +8096,7 @@
               "on": [
                 "sp-separator"
               ],
-              "description": "Set by the component."
+              "description": "Present when a horizontal separator shows a `label`."
             },
             {
               "name": "data-orientation",

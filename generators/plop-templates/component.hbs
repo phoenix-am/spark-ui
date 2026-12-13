@@ -1,19 +1,22 @@
 import React from 'react';
-import { cx } from '../internal/cx';
+import { useDefaults, slot, ClassNames } from '../internal/defaults';
 
 export interface {{pascalCase componentName}}Props extends React.HTMLAttributes<HTMLDivElement> {
   /** The content shown inside the {{pascalCase componentName}}. */
   children?: React.ReactNode;
+  /** Extra class names for the component's inner parts, keyed by part name. */
+  classNames?: ClassNames<'root'>;
 }
 
 /**
- * One sentence on what {{pascalCase componentName}} does and when to use it.
+ * {{{summary}}}
  *
  * Style hooks: `.sp-{{kebabCase componentName}}`.
  */
-export function {{pascalCase componentName}}({ children, className, ...rest }: {{pascalCase componentName}}Props) {
+export function {{pascalCase componentName}}(inProps: {{pascalCase componentName}}Props) {
+  const { children, className, classNames, ...rest } = useDefaults('{{pascalCase componentName}}', inProps);
   return (
-    <div {...rest} className={cx('sp-{{kebabCase componentName}}', className)}>
+    <div {...rest} className={slot('sp-{{kebabCase componentName}}', classNames, 'root', className)}>
       {children}
     </div>
   );

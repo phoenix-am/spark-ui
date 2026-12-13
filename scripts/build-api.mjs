@@ -313,6 +313,7 @@ const ATTR = {
   'data-charged': 'Present when the charge meter is full.',
   'data-icon-only': 'Present when the item shows only an icon.',
   'data-orientation': 'Layout direction: `horizontal` or `vertical`.',
+  'data-has-label': 'Present when a horizontal separator shows a `label`.',
   'data-selected': 'Present on the selected item.',
   'data-done': 'Present when the item or upload has finished.',
   'data-responsive': 'How the table adapts in narrow containers (`responsive`).',

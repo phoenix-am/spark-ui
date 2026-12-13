@@ -1,0 +1,12 @@
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { {{pascalCase componentName}} } from '..';
+
+describe('{{pascalCase componentName}}', () => {
+  test('renders its content', () => {
+    render(<{{pascalCase componentName}}>Hello</{{pascalCase componentName}}>);
+    expect(screen.getByText('Hello')).toBeInTheDocument();
+  });
+
+  // Add tests for keyboard behaviour, ARIA attributes and every prop.
+});

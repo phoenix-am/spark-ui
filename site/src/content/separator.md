@@ -1,19 +1,16 @@
----
-title: Separator
-slug: separator
-order: 47
----
+## Features
 
-A divider line between sections, horizontal or vertical, optionally with a label such as "or".
+- A divider line between sections, horizontal by default or `orientation="vertical"`.
+- An optional `label` (such as "or") sits in the middle of a horizontal line.
+- `decorative` hides it from screen readers when it only adds spacing.
 
-## Import
+## Accessibility
 
-```ts
-import { Separator } from '@sparkwire/core/separator';
-```
+- Rendered with `role="separator"` and `aria-orientation`, so assistive technology knows the content is split.
+- With `decorative`, it is `aria-hidden` and skipped entirely.
+- The label is plain text, so it is read out where it appears.
 
-## Props
+## Best practices
 
-- `orientation`: `'horizontal'` (default) or `'vertical'`. A vertical separator ignores `label`.
-- `label`: text shown in the middle of a horizontal line.
-- `decorative`: hides the separator from screen readers when it only adds spacing.
+- Use `decorative` when a heading already marks the new section.
+- Keep labels to a word or two; a sentence belongs in a heading.
