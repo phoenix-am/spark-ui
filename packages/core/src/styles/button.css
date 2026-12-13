@@ -115,3 +115,30 @@
   border-color: var(--spark-surface-border);
   border-style: dashed;
 }
+
+/*
+ * Windows High Contrast (forced-colors): the browser strips backgrounds,
+ * shadows and gradients down to the system palette, and a transparent
+ * border stays transparent. Text buttons are borderless by design, so
+ * give every variant a ButtonText border to stay recognisable as a
+ * button; disabled buttons drop to GrayText, and the focus ring moves
+ * to Highlight (see also the shared ring in base.css).
+ */
+@media (forced-colors: active) {
+  .sp-button[data-variant='outlined'],
+  .sp-button[data-variant='text'] {
+    border: 2px solid ButtonText;
+  }
+  .sp-button[data-variant='contained'] {
+    border-color: ButtonText;
+  }
+  .sp-button:disabled,
+  .sp-button[data-disabled] {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .sp-button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+}

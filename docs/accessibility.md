@@ -26,7 +26,7 @@ Sparkwire components work with a keyboard, a screen reader, browser zoom and red
 
 We'd rather you hear these from us:
 
-- **Windows High Contrast mode** is styled for Switch and Checkbox only so far, so other components may still lose some borders or effects in that mode.
+- **Windows High Contrast mode** is styled for Switch, Checkbox, Buttons (all variants) and the shared focus ring so far. Some other borders and effects may still not show in that mode.
 - **Right-to-left layouts** are supported in the styles, but haven't been tested as thoroughly as left-to-right.
 - **Screen readers on real devices.** The patterns come from React Aria, which is tested across screen readers, but Sparkwire itself hasn't yet had a full pass with VoiceOver, NVDA, JAWS and TalkBack.
 - **Hindi, Gujarati and Tamil labels** haven't been reviewed by native speakers yet. [Help us check them](./translations.md).

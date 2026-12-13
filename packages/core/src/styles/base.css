@@ -109,3 +109,17 @@
     background-color: var(--sp-line, var(--spark-energy-current));
   }
 }
+
+/*
+ * Windows High Contrast (forced-colors): shadows and gradients are stripped
+ * to the system palette, so a focus ring drawn with box-shadow or a token
+ * colour can vanish exactly when it is needed most. Share one ring tied to
+ * Highlight here; components may still place it with outline-offset, but
+ * the ring itself must never be removed in this mode.
+ */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}
