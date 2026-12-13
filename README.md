@@ -36,7 +36,7 @@ built on React Aria, styled with plain CSS variables, and translated into five l
 - **Plain CSS, no runtime.** Every design token is a `--spark-*` CSS variable and every state is a `data-*` attribute. Nothing runs at render time, so it works in React Server Components, and a Tailwind preset is included.
 - **Light, dark and system themes.** Switch with one prop or attribute, or build your own palette in the [theme builder](https://phoenix-am.github.io/spark-ui/theme-builder).
 - **A look of its own, with a dial.** The Live Wire style adds sparks, glow and current to interactions. One setting turns it up for a launch page, down for an admin panel, or off.
-- **Five languages built in.** Every built-in label comes in English, Hindi, Gujarati, Tamil and Bengali, with native digits and locale-aware dates.
+- **Six languages built in.** Every built-in label comes in English, Hindi, Gujarati, Tamil, Bengali and Marathi, with native digits and locale-aware dates.
 - **Use it your way.** Install the package, use only the headless hooks, or copy the source into your project with the CLI.
 - **Stable API.** Semantic versioning since 1.0: breaking changes only in a new major version, with development warnings first.
 
@@ -206,7 +206,7 @@ Sparkwire follows [semantic versioning](https://semver.org). Since 1.0, the publ
 Contributions are welcome, from a fixed typo or a better Hindi label to a new component. Everything happens on GitHub, in writing.
 
 - **New here?** Pick an issue labelled [`good first issue`](https://github.com/phoenix-am/spark-ui/labels/good%20first%20issue).
-- **Speak Hindi, Gujarati, Tamil or Bengali?** [Review the built-in labels](docs/translations.md).
+- **Speak Hindi, Gujarati, Tamil, Bengali or Marathi?** [Review the built-in labels](docs/translations.md).
 - **Want a bigger task?** See [`help wanted`](https://github.com/phoenix-am/spark-ui/labels/help%20wanted), including new components.
 
 ```bash
