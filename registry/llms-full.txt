@@ -1548,6 +1548,51 @@ An arc of current with a spark at its head. Style hooks: `.sp-spinner`, `__track
 - `size?`: `"small" | "medium" | "large"` 16, 24 or 36px. Default `medium`.
 - `tone?`: `Tone` Default `brand`.
 
+## kbd (`kbd`)
+
+
+```tsx
+import { Kbd } from '@sparkwire/core';
+```
+Install: `npx sparkwire add kbd` (copy source) or use the npm package. Examples and props: https://phoenix-am.github.io/spark-ui/components/kbd
+
+### Kbd
+A small label for a keyboard key or shortcut, shown as a `<kbd>` element.
+
+Use `children` to render custom key text, or `keys` to render a shortcut
+sequence; `mod` maps to ⌘ on Apple platforms and Ctrl elsewhere.
+
+Style hooks: `.sp-kbd[data-size]`.
+
+- `aria-label?`: `string` Defines a string value that labels the current element.
+- `aria-labelledby?`: `string` Identifies the element (or elements) that labels the current element.
+- `classNames?`: `Partial<Record<"root", string>>` Extra class names for the component's inner parts, keyed by part name.
+- `keys?`: `string[]` One or more keys to display (joined by a space). `mod` becomes ⌘ on Apple platforms, Ctrl elsewhere.
+- `size?`: `"small" | "medium"` Default `medium`.
+
+## separator (`separator`)
+
+
+```tsx
+import { Separator } from '@sparkwire/core';
+```
+Install: `npx sparkwire add separator` (copy source) or use the npm package. Examples and props: https://phoenix-am.github.io/spark-ui/components/separator
+
+### Separator
+A divider line between sections, horizontal or vertical, with an optional label.
+
+It is announced as a separator unless `decorative` is set, in which case it
+is hidden from screen readers.
+
+Style hooks: `.sp-separator[data-orientation][data-has-label]`.
+
+- `aria-label?`: `string` Defines a string value that labels the current element.
+- `aria-labelledby?`: `string` Identifies the element (or elements) that labels the current element.
+- `classNames?`: `Partial<Record<"root" | "label", string>>` Extra class names for the component's inner parts, keyed by part name.
+- `decorative?`: `boolean` Hide the separator from assistive technology when it only adds visual spacing.
+- `label?`: `ReactNode` Optional text shown in the middle of a horizontal line, e.g. "or".
+- `orientation?`: `"horizontal" | "vertical"` Default `horizontal`. A vertical separator ignores `label`.
+
 ## SparkProvider (`provider`)
 App-wide default props, slot classes and locale.
 

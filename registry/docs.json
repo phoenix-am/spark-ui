@@ -5156,6 +5156,126 @@
       "storybook": "https://phoenix-am.github.io/spark-ui/components/badge"
     },
     {
+      "name": "kbd",
+      "title": "kbd",
+      "summary": "",
+      "components": [
+        {
+          "name": "Kbd",
+          "description": "A small label for a keyboard key or shortcut, shown as a `<kbd>` element.\n\nUse `children` to render custom key text, or `keys` to render a shortcut\nsequence; `mod` maps to ⌘ on Apple platforms and Ctrl elsewhere.\n\nStyle hooks: `.sp-kbd[data-size]`.",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "required": false,
+              "description": "Defines a string value that labels the current element."
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "required": false,
+              "description": "Identifies the element (or elements) that labels the current element."
+            },
+            {
+              "name": "classNames",
+              "type": "Partial<Record<\"root\", string>>",
+              "required": false,
+              "description": "Extra class names for the component's inner parts, keyed by part name."
+            },
+            {
+              "name": "keys",
+              "type": "string[]",
+              "required": false,
+              "description": "One or more keys to display (joined by a space). `mod` becomes ⌘ on Apple platforms, Ctrl elsewhere."
+            },
+            {
+              "name": "size",
+              "type": "\"small\" | \"medium\"",
+              "values": [
+                "small",
+                "medium"
+              ],
+              "required": false,
+              "description": "Default `medium`."
+            }
+          ]
+        }
+      ],
+      "import": "import { Kbd } from '@sparkwire/core';",
+      "install": {
+        "package": "npm install @sparkwire/core   # then: import \"@sparkwire/core/styles.css\" once",
+        "copy": "npx sparkwire add kbd",
+        "shadcn": "npx shadcn add @sparkwire/kbd",
+        "copiedImport": "import { Kbd } from '@/components/spark-ui/Kbd';"
+      },
+      "category": "Feedback",
+      "docs": "https://phoenix-am.github.io/spark-ui/components/kbd",
+      "storybook": "https://phoenix-am.github.io/spark-ui/components/kbd"
+    },
+    {
+      "name": "separator",
+      "title": "separator",
+      "summary": "",
+      "components": [
+        {
+          "name": "Separator",
+          "description": "A divider line between sections, horizontal or vertical, with an optional label.\n\nIt is announced as a separator unless `decorative` is set, in which case it\nis hidden from screen readers.\n\nStyle hooks: `.sp-separator[data-orientation][data-has-label]`.",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "required": false,
+              "description": "Defines a string value that labels the current element."
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "required": false,
+              "description": "Identifies the element (or elements) that labels the current element."
+            },
+            {
+              "name": "classNames",
+              "type": "Partial<Record<\"root\" | \"label\", string>>",
+              "required": false,
+              "description": "Extra class names for the component's inner parts, keyed by part name."
+            },
+            {
+              "name": "decorative",
+              "type": "boolean",
+              "required": false,
+              "description": "Hide the separator from assistive technology when it only adds visual spacing."
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Optional text shown in the middle of a horizontal line, e.g. \"or\"."
+            },
+            {
+              "name": "orientation",
+              "type": "\"horizontal\" | \"vertical\"",
+              "values": [
+                "horizontal",
+                "vertical"
+              ],
+              "required": false,
+              "description": "Default `horizontal`. A vertical separator ignores `label`."
+            }
+          ]
+        }
+      ],
+      "import": "import { Separator } from '@sparkwire/core';",
+      "install": {
+        "package": "npm install @sparkwire/core   # then: import \"@sparkwire/core/styles.css\" once",
+        "copy": "npx sparkwire add separator",
+        "shadcn": "npx shadcn add @sparkwire/separator",
+        "copiedImport": "import { Separator } from '@/components/spark-ui/Separator';"
+      },
+      "category": "Data display",
+      "docs": "https://phoenix-am.github.io/spark-ui/components/separator",
+      "storybook": "https://phoenix-am.github.io/spark-ui/components/separator"
+    },
+    {
       "name": "provider",
       "title": "SparkProvider",
       "summary": "App-wide default props, slot classes and locale.",

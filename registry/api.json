@@ -8011,6 +8011,114 @@
       }
     }
   },
+  "kbd": {
+    "types": [],
+    "methods": [],
+    "components": {
+      "Kbd": {
+        "defaults": {
+          "size": "'medium'"
+        },
+        "events": [],
+        "slots": [
+          "root"
+        ],
+        "blocks": [
+          "sp-kbd"
+        ],
+        "styles": {
+          "classes": [
+            {
+              "class": "sp-kbd",
+              "states": [],
+              "description": "The root element."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "data-size",
+              "values": [
+                "small",
+                "medium"
+              ],
+              "on": [
+                "sp-kbd"
+              ],
+              "description": "The current `size`."
+            }
+          ],
+          "variables": [],
+          "tokens": [
+            "--spark-font",
+            "--spark-radius-small",
+            "--spark-surface-border-strong",
+            "--spark-surface-raised",
+            "--spark-text-primary"
+          ]
+        }
+      }
+    }
+  },
+  "separator": {
+    "types": [],
+    "methods": [],
+    "components": {
+      "Separator": {
+        "defaults": {
+          "orientation": "'horizontal'",
+          "decorative": "false"
+        },
+        "events": [],
+        "slots": [
+          "root",
+          "label"
+        ],
+        "blocks": [
+          "sp-separator"
+        ],
+        "styles": {
+          "classes": [
+            {
+              "class": "sp-separator",
+              "states": [],
+              "description": "The root element."
+            },
+            {
+              "class": "sp-separator__label",
+              "states": [],
+              "description": "The label."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "data-has-label",
+              "values": [],
+              "on": [
+                "sp-separator"
+              ],
+              "description": "Set by the component."
+            },
+            {
+              "name": "data-orientation",
+              "values": [
+                "horizontal",
+                "vertical"
+              ],
+              "on": [
+                "sp-separator"
+              ],
+              "description": "Layout direction: `horizontal` or `vertical`."
+            }
+          ],
+          "variables": [],
+          "tokens": [
+            "--spark-surface-border",
+            "--spark-text-secondary"
+          ]
+        }
+      }
+    }
+  },
   "provider": {
     "types": [
       {

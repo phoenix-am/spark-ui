@@ -22,6 +22,8 @@ export { Badge, Progress, Spinner } from './Indicators';
 export type { BadgeProps, ProgressProps, SpinnerProps } from './Indicators';
 export { Kbd } from './Kbd';
 export type { KbdProps } from './Kbd';
+export { Separator } from './Separator';
+export type { SeparatorProps } from './Separator';
 export { Avatar, AvatarGroup } from './Avatar';
 export type { AvatarProps, AvatarGroupProps, AvatarStatus } from './Avatar';
 export { RadioGroup } from './RadioGroup';

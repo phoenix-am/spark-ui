@@ -132,6 +132,11 @@
       "import": "./dist/kbd/index.mjs",
       "require": "./dist/kbd/index.js"
     },
+    "./separator": {
+      "types": "./dist/separator/index.d.ts",
+      "import": "./dist/separator/index.mjs",
+      "require": "./dist/separator/index.js"
+    },
     "./menu": {
       "types": "./dist/menu/index.d.ts",
       "import": "./dist/menu/index.mjs",

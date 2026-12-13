@@ -46,6 +46,8 @@ Key facts for writing code:
 - [Card](https://phoenix-am.github.io/spark-ui/components/card): Card, CardHeader, CardFooter and Skeleton. Exports: Card, CardHeader, CardFooter, Skeleton.
 - [Avatar](https://phoenix-am.github.io/spark-ui/components/avatar): Avatar and AvatarGroup. Exports: Avatar, AvatarGroup.
 - [Indicators](https://phoenix-am.github.io/spark-ui/components/badge): Badge, Progress and Spinner. Exports: Badge, Progress, Spinner.
+- [kbd](https://phoenix-am.github.io/spark-ui/components/kbd):  Exports: Kbd.
+- [separator](https://phoenix-am.github.io/spark-ui/components/separator):  Exports: Separator.
 - [SparkProvider](https://phoenix-am.github.io/spark-ui/components/provider): App-wide default props, slot classes and locale. Exports: SparkProvider.
 - [Base components](https://phoenix-am.github.io/spark-ui/components/base): ButtonBase, InputBase, Popover, ListBox and Overlay: the building blocks under the other components. Exports: ButtonBase, InputBase, Popover, ListItemContent, ListBox, Overlay.
 
