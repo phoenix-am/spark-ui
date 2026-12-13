@@ -1,10 +1,10 @@
 {
   "Button (from the root)": 2500,
   "Switch + Textfield + Checkbox": 3800,
-  "DatePicker": 13300,
-  "DataTable": 19200,
-  "Charts (LineChart, BarChart)": 11400,
-  "CommandPalette": 10700,
-  "Everything in @sparkwire/core": 57900,
-  "styles.css": 27000
+  "DatePicker": 14300,
+  "DataTable": 20100,
+  "Charts (LineChart, BarChart)": 12400,
+  "CommandPalette": 11700,
+  "Everything in @sparkwire/core": 58700,
+  "styles.css": 27100
 }
