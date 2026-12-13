@@ -20,6 +20,7 @@ module.exports = {
     '\\.css$': '<rootDir>/test/styleStub.js',
     '^@sparkwire/icons$': '<rootDir>/packages/icons/index.ts',
     '^@sparkwire/core/(base|headless)$': '<rootDir>/packages/core/src/$1',
+    '^@sparkwire/core/kbd$': '<rootDir>/packages/core/src/Kbd',
     // Blocks are copied into apps by the CLI; demos import them from that path.
     '^@/components/spark-ui/(.*)$': '<rootDir>/packages/core/src/$1',
     '^@sparkwire/(.*)$': '<rootDir>/packages/$1/src',
