@@ -327,7 +327,7 @@ const gu: SparkMessages = {
   uploadFailed: 'અપલોડ નિષ્ફળ ગયું',
   remove: (name) => `${name} દૂર કરો`,
   fileTypeRejected: (name) => `${name}: આ પ્રકારની ફાઇલ સ્વીકાર્ય નથી.`,
-  fileTooLarge: (name, max) => `${name}: ${max}થી મોટી છે.`,
+  fileTooLarge: (name, max) => `${name}: ${max} થી મોટી છે.`,
   tooManyFiles: (name, max) => `${name}: તમે વધુમાં વધુ ${max} ફાઇલો ઉમેરી શકો છો.`,
   upTo: (s) => `${s} સુધી`,
   maxFiles: (n) => `વધુમાં વધુ ${n} ફાઇલો`,
