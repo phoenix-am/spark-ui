@@ -7,7 +7,7 @@
 **Accessible React components with a live wire.**
 
 A complete, stable component library for React 18 and 19: forms, dates, data tables, charts and overlays,<br />
-built on React Aria, styled with plain CSS variables, and translated into four languages.
+built on React Aria, styled with plain CSS variables, and translated into five languages.
 
 [![npm version](https://img.shields.io/npm/v/@sparkwire/core?color=FFD60A&labelColor=0B0D12&label=npm)](https://www.npmjs.com/package/@sparkwire/core)
 [![npm downloads](https://img.shields.io/npm/dm/@sparkwire/core?color=FFD60A&labelColor=0B0D12)](https://www.npmjs.com/package/@sparkwire/core)
@@ -36,7 +36,7 @@ built on React Aria, styled with plain CSS variables, and translated into four l
 - **Plain CSS, no runtime.** Every design token is a `--spark-*` CSS variable and every state is a `data-*` attribute. Nothing runs at render time, so it works in React Server Components, and a Tailwind preset is included.
 - **Light, dark and system themes.** Switch with one prop or attribute, or build your own palette in the [theme builder](https://phoenix-am.github.io/spark-ui/theme-builder).
 - **A look of its own, with a dial.** The Live Wire style adds sparks, glow and current to interactions. One setting turns it up for a launch page, down for an admin panel, or off.
-- **Four languages built in.** Every built-in label comes in English, Hindi, Gujarati and Tamil, with native digits and locale-aware dates.
+- **Five languages built in.** Every built-in label comes in English, Hindi, Gujarati, Tamil and Bengali, with native digits and locale-aware dates.
 - **Use it your way.** Install the package, use only the headless hooks, or copy the source into your project with the CLI.
 - **Stable API.** Semantic versioning since 1.0: breaking changes only in a new major version, with development warnings first.
 
@@ -138,7 +138,7 @@ One setting scales every spark, glow and current at once. When the user's system
 
 ## Languages
 
-<img src="https://raw.githubusercontent.com/phoenix-am/spark-ui/master/.github/assets/languages.png" alt="Pagination, a date picker and a file upload in English, Hindi, Gujarati and Tamil, with native digits" width="960" />
+<img src="https://raw.githubusercontent.com/phoenix-am/spark-ui/master/.github/assets/languages.png" alt="Pagination, a date picker and a file upload in English, Hindi, Gujarati, Tamil and Bengali, with native digits" width="960" />
 
 ```tsx
 <SparkProvider locale="hi-IN">…</SparkProvider>
@@ -194,7 +194,7 @@ Sparkwire follows [semantic versioning](https://semver.org). Since 1.0, the publ
 - **[Documentation site](https://phoenix-am.github.io/spark-ui/):** live examples and the full prop reference for every component, in dark and light mode.
 - **[Guide](docs/guide.md):** theming, the energy dial, languages and dates, forms, and each component in depth.
 - **[Accessibility](docs/accessibility.md):** what is handled for you, what is tested, and known gaps.
-- **[Translations](docs/translations.md):** every built-in label in all four languages. Corrections from native speakers are welcome.
+- **[Translations](docs/translations.md):** every built-in label in all five languages. Corrections from native speakers are welcome.
 - **[Changelog](packages/core/CHANGELOG.md):** what changed in each release.
 
 ## Articles
@@ -206,7 +206,7 @@ Sparkwire follows [semantic versioning](https://semver.org). Since 1.0, the publ
 Contributions are welcome, from a fixed typo or a better Hindi label to a new component. Everything happens on GitHub, in writing.
 
 - **New here?** Pick an issue labelled [`good first issue`](https://github.com/phoenix-am/spark-ui/labels/good%20first%20issue).
-- **Speak Hindi, Gujarati or Tamil?** [Review the built-in labels](docs/translations.md).
+- **Speak Hindi, Gujarati, Tamil or Bengali?** [Review the built-in labels](docs/translations.md).
 - **Want a bigger task?** See [`help wanted`](https://github.com/phoenix-am/spark-ui/labels/help%20wanted), including new components.
 
 ```bash

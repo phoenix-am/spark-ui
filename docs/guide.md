@@ -183,7 +183,7 @@ module.exports = { presets: [require('@sparkwire/core/tailwind-preset')] };
 
 ### Languages
 
-Every piece of text Spark UI writes itself (button labels, screen-reader names, empty states, upload errors, date presets) follows `SparkProvider locale`. English, Hindi, Gujarati and Tamil are built in; relative presets like "Tomorrow" or "Last 30 days" use the browser's `Intl` data, so they read naturally in any language. Add `-u-nu-deva` / `-u-nu-gujr` to the locale for native digits.
+Every piece of text Spark UI writes itself (button labels, screen-reader names, empty states, upload errors, date presets) follows `SparkProvider locale`. English, Hindi, Gujarati, Tamil and Bengali are built in; relative presets like "Tomorrow" or "Last 30 days" use the browser's `Intl` data, so they read naturally in any language. Add `-u-nu-deva` / `-u-nu-gujr` to the locale for native digits; Bengali (`bn-IN`) uses Bengali digits from `Intl` by default.
 
 ```tsx
 <SparkProvider locale="gu-IN">…</SparkProvider>

@@ -1,5 +1,5 @@
 // Writes docs/translations.md: every built-in UI label side by side
-// (English, Hindi, Gujarati, Tamil) for native speakers to review.
+// (English, Hindi, Gujarati, Tamil, Bengali) for native speakers to review.
 // Run: npm run translations
 import { build } from 'esbuild';
 import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -26,6 +26,7 @@ const langs = [
   ['hi', 'हिन्दी Hindi'],
   ['gu', 'ગુજરાતી Gujarati'],
   ['ta', 'தமிழ் Tamil'],
+  ['bn', 'বাংলা Bengali'],
 ];
 // Labels that take values show placeholders, e.g. "{1} selected".
 const show = (v) => {
@@ -36,7 +37,7 @@ const keys = Object.keys(builtInMessages.en).filter((k) => typeof builtInMessage
 
 let md = `# Translation review
 
-Sparkwire ships its built-in labels (button names, screen-reader text, table and calendar text) in English, Hindi, Gujarati and Tamil. The Hindi, Gujarati and Tamil text has **not yet been reviewed by native speakers**. If you speak one of them, corrections are very welcome.
+Sparkwire ships its built-in labels (button names, screen-reader text, table and calendar text) in English, Hindi, Gujarati, Tamil and Bengali. The Hindi, Gujarati, Tamil and Bengali text has **not yet been reviewed by native speakers**. If you speak one of them, corrections are very welcome.
 
 **How to help:** read down your language's column. If a label is wrong, unnatural, or too formal for an app, open an issue or a pull request that edits \`packages/core/src/internal/messages.tsx\`. \`{1}\`, \`{2}\` mark values filled in at runtime, such as a number or a column name; keep them in your version, in whatever order reads naturally.
 
